@@ -1,0 +1,22 @@
+# Miscellaneous
+*.class
+*.lock
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.idea/
+.metadata
+.packages
+.settings/
+.vscode/
+build/
+ios/Pods/
+pubspec.lock
+
+.env
+.dart_tool/
+logs.txt
