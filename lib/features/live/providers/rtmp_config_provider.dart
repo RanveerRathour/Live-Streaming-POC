@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../../core/models/rtmp_config.dart';
+import '../../../core/rtmp_config.dart';
 
 class RtmpConfigNotifier extends AsyncNotifier<RtmpConfig> {
   static const _kPlatformName = 'rtmp_platform_name';
@@ -29,5 +29,5 @@ class RtmpConfigNotifier extends AsyncNotifier<RtmpConfig> {
 
 final rtmpConfigProvider =
     AsyncNotifierProvider<RtmpConfigNotifier, RtmpConfig>(
-  RtmpConfigNotifier.new,
-);
+      RtmpConfigNotifier.new,
+    );

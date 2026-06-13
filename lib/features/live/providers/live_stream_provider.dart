@@ -3,7 +3,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:permission_handler/permission_handler.dart';
 
-import '../../../core/models/rtmp_config.dart';
+import '../../../core/rtmp_config.dart';
 import '../models/live_status.dart';
 
 class LiveStreamState {
@@ -88,7 +88,10 @@ class LiveStreamNotifier extends Notifier<LiveStreamState> {
     _engine!.registerEventHandler(
       RtcEngineEventHandler(
         onJoinChannelSuccess: (connection, elapsed) {
-          state = state.copyWith(status: LiveStatus.liveStarted, clearError: true);
+          state = state.copyWith(
+            status: LiveStatus.liveStarted,
+            clearError: true,
+          );
         },
         onLeaveChannel: (connection, stats) {
           state = state.copyWith(
@@ -98,9 +101,7 @@ class LiveStreamNotifier extends Notifier<LiveStreamState> {
           );
         },
         onUserJoined: (connection, remoteUid, elapsed) {
-          state = state.copyWith(
-            remoteUids: {...state.remoteUids, remoteUid},
-          );
+          state = state.copyWith(remoteUids: {...state.remoteUids, remoteUid});
         },
         onUserOffline: (connection, remoteUid, reason) {
           final updated = Set<int>.from(state.remoteUids)..remove(remoteUid);
@@ -167,7 +168,10 @@ class LiveStreamNotifier extends Notifier<LiveStreamState> {
   }
 
   Future<void> startRtmpPush(RtmpConfig config) async {
-    state = state.copyWith(status: LiveStatus.crossLiveConnecting, clearError: true);
+    state = state.copyWith(
+      status: LiveStatus.crossLiveConnecting,
+      clearError: true,
+    );
     // Simulated RTMP push for POC
     await Future.delayed(const Duration(seconds: 2));
     state = state.copyWith(status: LiveStatus.crossLiveConnected);
@@ -192,5 +196,5 @@ class LiveStreamNotifier extends Notifier<LiveStreamState> {
 
 final liveStreamProvider =
     NotifierProvider.autoDispose<LiveStreamNotifier, LiveStreamState>(
-  LiveStreamNotifier.new,
-);
+      LiveStreamNotifier.new,
+    );
