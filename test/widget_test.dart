@@ -5,8 +5,8 @@
 // gestures. You can also use WidgetTester to find child widgets in the widget
 // tree, read text, and verify that the values of widget properties are correct.
 
-import 'package:flutter_application_2/main.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:stream_live/main.dart';
 
 void main() {
   testWidgets('App starts and displays home screen', (

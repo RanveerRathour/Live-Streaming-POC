@@ -57,6 +57,7 @@ class LiveState {
     this.errorMessage,
     this.rtmpConfig,
     required this.audienceJoinCount,
+    this.permissionsBlocked = false,
   });
 
   final LiveStatus status;
@@ -68,6 +69,7 @@ class LiveState {
   final String? errorMessage;
   final RtmpConfig? rtmpConfig;
   final int audienceJoinCount;
+  final bool permissionsBlocked;
 
   factory LiveState.initial() {
     return const LiveState(
@@ -92,6 +94,7 @@ class LiveState {
     bool clearError = false,
     RtmpConfig? rtmpConfig,
     int? audienceJoinCount,
+    bool? permissionsBlocked,
   }) {
     return LiveState(
       status: status ?? this.status,
@@ -103,6 +106,7 @@ class LiveState {
       errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
       rtmpConfig: rtmpConfig ?? this.rtmpConfig,
       audienceJoinCount: audienceJoinCount ?? this.audienceJoinCount,
+      permissionsBlocked: permissionsBlocked ?? this.permissionsBlocked,
     );
   }
 }

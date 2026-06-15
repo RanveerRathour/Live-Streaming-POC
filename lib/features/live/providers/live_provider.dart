@@ -54,8 +54,12 @@ class LiveStreamNotifier extends Notifier<LiveState> {
       state = state.copyWith(remoteUserJoined: false, clearRemoteUid: true);
     };
 
-    _service.onError = (msg) {
-      state = state.copyWith(status: LiveStatus.error, errorMessage: msg);
+    _service.onError = (msg, [bool permanentlyDenied = false]) {
+      state = state.copyWith(
+        status: LiveStatus.error,
+        errorMessage: msg,
+        permissionsBlocked: permanentlyDenied,
+      );
     };
 
     _service.onRtmpStateChanged = (rtmpState) {
@@ -108,6 +112,15 @@ class LiveStreamNotifier extends Notifier<LiveState> {
     try {
       await _service.joinAsHost();
       // State transitions handled in onJoinSuccess callback
+      // Timeout guard: if neither onJoinSuccess nor onError fires, unblock UI
+      Future.delayed(const Duration(seconds: 15), () {
+        if (state.status == LiveStatus.joining) {
+          state = state.copyWith(
+            status: LiveStatus.error,
+            errorMessage: 'Join timed out. Token may be expired or invalid.',
+          );
+        }
+      });
     } catch (e) {
       state = state.copyWith(
         status: LiveStatus.error,

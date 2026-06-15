@@ -1,6 +1,7 @@
 import 'package:agora_rtc_engine/agora_rtc_engine.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 import '../models/live_models.dart';
 import '../providers/live_provider.dart';
@@ -133,10 +134,17 @@ class HostScreen extends ConsumerWidget {
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 12),
-          FilledButton(
-            onPressed: () => notifier.resetToIdle(),
-            child: const Text('Try Again'),
-          ),
+          if (state.permissionsBlocked)
+            FilledButton.icon(
+              onPressed: () => openAppSettings(),
+              icon: const Icon(Icons.settings),
+              label: const Text('Open Settings'),
+            )
+          else
+            FilledButton(
+              onPressed: () => notifier.resetToIdle(),
+              child: const Text('Try Again'),
+            ),
         ],
       );
     }
