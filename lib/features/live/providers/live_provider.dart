@@ -88,6 +88,17 @@ class LiveStreamNotifier extends Notifier<LiveState> {
 
   void saveRtmpConfig(RtmpConfig config) {
     state = state.copyWith(rtmpConfig: config, clearError: true);
+
+    // If host is already live (or a previous push failed) and RTMP is not
+    // currently running, start the push now. Without this, saving the config
+    // after "Go Live" would never trigger a push.
+    final canStartNow = state.role == UserRole.host &&
+        state.isInChannel &&
+        !state.isCrossLiveActive &&
+        state.status != LiveStatus.crossLiveConnecting;
+    if (canStartNow) {
+      unawaited(_startRtmpPush());
+    }
   }
 
   void clearError() {
@@ -165,7 +176,8 @@ class LiveStreamNotifier extends Notifier<LiveState> {
   }
 
   Future<void> _startRtmpPush() async {
-    final config = state.rtmpConfig!;
+    final config = state.rtmpConfig;
+    if (config == null || !config.isValid) return;
     state = state.copyWith(status: LiveStatus.crossLiveConnecting);
 
     final didConnect = await _service.startCrossLivePush(config);
